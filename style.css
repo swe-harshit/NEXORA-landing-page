@@ -1,3 +1,6 @@
+/* ========================================
+   NEXORA - COMPLETE STYLESHEET
+======================================== */
 
 /* General Styling */
 * {
@@ -34,9 +37,15 @@ body {
     margin-bottom: 18px;
 }
 
-/* Navbar */
+
+/* ========================================
+   NAVBAR
+======================================== */
+
 header {
     background: #101a2d;
+    position: relative;
+    z-index: 100;
 }
 
 .navbar {
@@ -76,16 +85,45 @@ header {
     color: #4d91ff;
 }
 
-/* Hero */
+/* Hamburger Button */
+
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 42px;
+    height: 40px;
+    padding: 8px;
+    border: 1px solid #52617a;
+    background: transparent;
+    cursor: pointer;
+}
+
+.menu-toggle span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background: white;
+}
+
+
+/* ========================================
+   HERO SECTION
+======================================== */
+
 .hero {
     min-height: 550px;
     display: flex;
     align-items: center;
     color: white;
+
     background:
-        linear-gradient(110deg,
-        rgba(13, 25, 47, 0.98),
-        rgba(22, 55, 100, 0.82)),
+        linear-gradient(
+            110deg,
+            rgba(13, 25, 47, 0.98),
+            rgba(22, 55, 100, 0.82)
+        ),
         url("https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1600&q=85")
         center / cover no-repeat;
 }
@@ -132,7 +170,11 @@ header {
     background: #2459b5;
 }
 
-/* About */
+
+/* ========================================
+   ABOUT SECTION
+======================================== */
+
 .about {
     text-align: center;
 }
@@ -153,7 +195,11 @@ header {
     font-size: 15px;
 }
 
-/* Services */
+
+/* ========================================
+   SERVICES SECTION
+======================================== */
+
 .services {
     background: #f4f7fc;
 }
@@ -207,7 +253,11 @@ header {
     font-size: 14px;
 }
 
-/* Why Us */
+
+/* ========================================
+   WHY US SECTION
+======================================== */
+
 .why-us {
     background: #101a2d;
     color: white;
@@ -229,7 +279,11 @@ header {
     font-size: 15px;
 }
 
-/* Contact */
+
+/* ========================================
+   CONTACT SECTION
+======================================== */
+
 .contact {
     text-align: center;
 }
@@ -239,7 +293,61 @@ header {
     margin-bottom: 25px;
 }
 
-/* Footer */
+#contact-form {
+    max-width: 480px;
+    margin: 30px auto 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    text-align: left;
+}
+
+#contact-form label {
+    font-size: 14px;
+    font-weight: bold;
+    color: #202938;
+}
+
+#contact-form input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #d5dce8;
+    border-radius: 3px;
+    font-size: 15px;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+#contact-form input:focus {
+    border-color: #3978e8;
+}
+
+#contact-form .btn {
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.form-message {
+    font-size: 14px;
+    font-weight: bold;
+    margin: 5px 0 0;
+}
+
+.form-message.error {
+    color: #d12f2f;
+}
+
+.form-message.success {
+    color: #16834a;
+}
+
+
+/* ========================================
+   FOOTER
+======================================== */
+
 footer {
     background: #0b1220;
     color: white;
@@ -260,19 +368,49 @@ footer {
     font-size: 11px;
 }
 
-/* Responsive Design */
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
 @media (max-width: 768px) {
+
     .navbar {
-        flex-direction: column;
-        justify-content: center;
-        padding: 18px 0;
-        gap: 15px;
+        flex-direction: row;
+        justify-content: space-between;
+        padding: 15px 0;
+        position: relative;
+    }
+
+    .menu-toggle {
+        display: flex;
     }
 
     .nav-links {
-        justify-content: center;
-        flex-wrap: wrap;
-        gap: 12px 20px;
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        flex-direction: column;
+        gap: 0;
+        padding: 10px 0;
+        background: #101a2d;
+        z-index: 10;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .nav-links li {
+        width: 100%;
+        text-align: center;
+    }
+
+    .nav-links a {
+        display: block;
+        padding: 12px;
     }
 
     .hero {
@@ -292,13 +430,17 @@ footer {
     }
 }
 
+@media (min-width: 769px) {
+
+    .menu-toggle {
+        display: none;
+    }
+}
+
 @media (max-width: 400px) {
+
     .hero h1 {
         font-size: 37px;
-    }
-
-    .nav-links {
-        gap: 10px 14px;
     }
 
     .nav-links a {
